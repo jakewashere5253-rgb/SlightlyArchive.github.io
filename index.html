@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHIVE | SlightlyCubic</title>
+  <style>
+    :root {
+      --bg-primary: #0b0a0f;
+      --bg-secondary: #13111c;
+      --bg-hover: #1d192b;
+      --border-color: #2a243d;
+      --text-main: #f3f1f8;
+      --text-muted: #9890b0;
+      --accent: #8b5cf6; /* SlightlyCubic Team Purple vibe */
+      --accent-hover: #a78bfa;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- TOP NAVIGATION (Matches SlightlyCubic.com) --- */
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand span.badge {
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--text-main);
+    }
+
+    nav a.active {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    /* --- MAIN CONTAINER --- */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    .intro-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .intro-box h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .intro-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* --- CONTROLS: BREADCRUMBS & SEARCH --- */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      background: var(--bg-secondary);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs button {
+      background: none;
+      border: none;
+      color: var(--accent-hover);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      text-decoration: underline;
+    }
+
+    .breadcrumbs button:hover {
+      color: #fff;
+    }
+
+    .breadcrumbs span.sep {
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* --- DIRECTORY TABLE (TallyAll Style) --- */
+    .directory-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background-color: #171422;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background-color 0.12s;
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .item-name {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 500;
+    }
+
+    .icon {
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .meta-col {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    /* --- INLINE PREVIEW DRAWER --- */
+    .preview-panel {
+      display: none;
+      background-color: #161321;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .preview-panel.open {
+      display: block;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .preview-title {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--accent-hover);
+    }
+
+    .close-preview {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER MATCHING SLIGHTLYCUBIC.COM -->
+  <header>
+    <a href="https://slightlycubic.com" class="brand">
+      SLIGHTLYCUBIC <span class="badge">ARCHIVE</span>
+    </a>
+    <nav>
+      <a href="https://slightlycubic.com">HOME</a>
+      <a href="https://slightlycubic.com/collections/all">MERCH</a>
+      <a href="https://slightlycubic.com">EVENTS</a>
+      <a href="https://slightlycubic.com/pages/projects">PROJECTS</a>
+      <a href="#" class="active">ARCHIVE</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro-box">
+      <h1>SlightlyCubic Media Archive</h1>
+      <p>Official repository for demos, stems, live recordings, cancelled project files, lore documents, and artwork. Browse directories below or filter by file name.</p>
+    </div>
+
+    <!-- INLINE MEDIA PREVIEWER (Plays audio or displays images right on the page) -->
+    <div id="previewPanel" class="preview-panel">
+      <div class="preview-header">
+        <span id="previewTitle" class="preview-title">filename.mp3</span>
+        <button class="close-preview" onclick="closePreview()" title="Close Preview">✕</button>
+      </div>
+      <div id="previewContent"></div>
+    </div>
+
+    <!-- BREADCRUMB & SEARCH BAR -->
+    <div class="toolbar">
+      <div id="breadcrumbs" class="breadcrumbs"></div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Filter current folder..." oninput="renderDirectory()" />
+    </div>
+
+    <!-- DIRECTORY LISTING -->
+    <div class="directory-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="directoryBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 SlightlyCubic Records • Hosted at <strong>slightlycubic.com</strong> • <a href="https://slightlycubic.com">Return to Main Store</a>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EDIT YOUR ARCHIVE STRUCTURE HERE
+    // Add folders (type: "folder") or files (type: "audio", "image", "video", "file")
+    // =========================================================================
+    const ARCHIVE_DATA = {
+      name: "root",
+      type: "folder",
+      children: [
+        {
+          name: "2022 - COSMIC",
+          type: "folder",
+          children: [
+            { name: "01_Cosmic_Demo_v1.mp3", type: "audio", size: "4.2 MB", url: "#" },
+            { name: "Cosmic_Cover_Sketch.png", type: "image", size: "1.8 MB", url: "#" }
+          ]
+        },
+        {
+          name: "2024 - HOOK ON A FISH (CANCELED)",
+          type: "folder",
+          children: [
+            { name: "OST_Drafts", type: "folder", children: [
+              { name: "Main_Menu_Theme_WIP.wav", type: "audio", size: "24.1 MB", url: "#" }
+            ]},
+            { name: "Concept_Art_Sheet.png", type: "image", size: "3.5 MB", url: "#" },
+            { name: "Design_Doc_Notes.pdf", type: "file", size: "640 KB", url: "#" }
+          ]
+        },
+        {
+          name: "2025 - FACADE'S DEPARTURE",
+          type: "folder",
+          children: [
+            { name: "Stems_and_Instrumentals", type: "folder", children: [
+              { name: "Instrumental_Mix.flac", type: "audio", size: "31.0 MB", url: "#" }
+            ]},
+            { name: "Facade_Tour_Poster_HiRes.jpg", type: "image", size: "5.1 MB", url: "#" }
+          ]
+        },
+        {
+          name: "Live_Performances_&_Lore",
+          type: "folder",
+          children: [
+            { name: "Bedroom_Live_Set_Recording.mp3", type: "audio", size: "48.6 MB", url: "#" },
+            { name: "Character_Lore_Timeline.txt", type: "file", size: "18 KB", url: "#" }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. DIRECTORY BROWSER LOGIC (No need to edit below unless customizing)
+    // =========================================================================
+    let currentPath = []; // Array of folder names representing current path
+
+    function getCurrentFolder() {
+      let node = ARCHIVE_DATA;
+      for (const folderName of currentPath) {
+        node = node.children.find(c => c.name === folderName && c.type === "folder");
+      }
+      return node;
+    }
+
+    function navigateTo(index) {
+      currentPath = currentPath.slice(0, index);
+      document.getElementById("searchInput").value = "";
+      renderDirectory();
+    }
+
+    function openFolder(folderName) {
+      currentPath.push(folderName);
+      document.getElementById("searchInput").value = "";
+      renderDirectory();
+    }
+
+    function goUp() {
+      if (currentPath.length > 0) {
+        currentPath.pop();
+        document.getElementById("searchInput").value = "";
+        renderDirectory();
+      }
+    }
+
+    function getIcon(type) {
+      switch (type) {
+        case "folder": return "📁";
+        case "audio": return "🎵";
+        case "image": return "🖼️";
+        case "video": return "🎞️";
+        default: return "📄";
+      }
+    }
+
+    function openPreview(item) {
+      const panel = document.getElementById("previewPanel");
+      const title = document.getElementById("previewTitle");
+      const content = document.getElementById("previewContent");
+
+      title.textContent = item.name;
+      content.innerHTML = "";
+
+      if (item.url === "#") {
+        content.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Placeholder file. Replace <code>url: "#"</code> in <code>ARCHIVE_DATA</code> with your real file link to enable playback/download.</p>`;
+      } else if (item.type === "audio") {
+        content.innerHTML = `<audio controls autoplay src="${item.url}"></audio>`;
+      } else if (item.type === "image") {
+        content.innerHTML = `<img class="preview-img" src="${item.url}" alt="${item.name}" />`;
+      } else {
+        window.open(item.url, "_blank");
+        return;
+      }
+
+      panel.classList.add("open");
+    }
+
+    function closePreview() {
+      const panel = document.getElementById("previewPanel");
+      document.getElementById("previewContent").innerHTML = "";
+      panel.classList.remove("open");
+    }
+
+    function renderBreadcrumbs() {
+      const container = document.getElementById("breadcrumbs");
+      container.innerHTML = "";
+
+      const rootBtn = document.createElement("button");
+      rootBtn.textContent = "archive:/";
+      rootBtn.onclick = () => navigateTo(0);
+      container.appendChild(rootBtn);
+
+      currentPath.forEach((folder, idx) => {
+        const sep = document.createElement("span");
+        sep.className = "sep";
+        sep.textContent = "/";
+        container.appendChild(sep);
+
+        const btn = document.createElement("button");
+        btn.textContent = folder;
+        btn.onclick = () => navigateTo(idx + 1);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderDirectory() {
+      renderBreadcrumbs();
+      const tbody = document.getElementById("directoryBody");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const folder = getCurrentFolder();
+
+      tbody.innerHTML = "";
+
+      // Parent directory ".." row if inside a subfolder
+      if (currentPath.length > 0 && !query) {
+        const upRow = document.createElement("tr");
+        upRow.onclick = goUp;
+        upRow.innerHTML = `
+          <td><div class="item-name"><span class="icon">↩️</span> .. (Parent Directory)</div></td>
+          <td class="meta-col">DIR</td>
+          <td class="meta-col">—</td>
+          <td style="text-align: right;"><span class="meta-col">Back</span></td>
+        `;
+        tbody.appendChild(upRow);
+      }
+
+      // Sort folders first, then alphabetically
+      const items = [...(folder.children || [])]
+        .filter(item => item.name.toLowerCase().includes(query))
+        .sort((a, b) => {
+          if (a.type === "folder" && b.type !== "folder") return -1;
+          if (a.type !== "folder" && b.type === "folder") return 1;
+          return a.name.localeCompare(b.name);
+        });
+
+      if (items.length === 0) {
+        tbody.innerHTML += `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 2rem;">No matching files or folders found.</td></tr>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const tr = document.createElement("tr");
+
+        if (item.type === "folder") {
+          tr.onclick = () => openFolder(item.name);
+          tr.innerHTML = `
+            <td><div class="item-name"><span class="icon">${getIcon(item.type)}</span> ${item.name}</div></td>
+            <td class="meta-col">FOLDER</td>
+            <td class="meta-col">${item.children ? item.children.length + " items" : "0 items"}</td>
+            <td style="text-align: right;"><button class="action-btn">Open</button></td>
+          `;
+        } else {
+          tr.onclick = () => openPreview(item);
+          tr.innerHTML = `
+            <td><div class="item-name"><span class="icon">${getIcon(item.type)}</span> ${item.name}</div></td>
+            <td class="meta-col">${item.type.toUpperCase()}</td>
+            <td class="meta-col">${item.size || "—"}</td>
+            <td style="text-align: right;" onclick="event.stopPropagation()">
+              <a class="action-btn" href="${item.url}" download="${item.name}" target="_blank">Download</a>
+            </td>
+          `;
+        }
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Initial render
+    renderDirectory();
+  </script>
+</body>
+</html>
